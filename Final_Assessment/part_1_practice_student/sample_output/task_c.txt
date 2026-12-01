@@ -1,0 +1,29 @@
+READING SUGGESTIONS - TOP TWO
+P10 - First Python steps
+  Tag match: 1.000
+  Matching tags: beginner, python
+  Union weight: 3
+P40 - Beginner Python practice
+  Tag match: 1.000
+  Matching tags: beginner, python
+  Union weight: 3
+
+ALL READING CANDIDATES
+P10 - First Python steps
+  Tag match: 1.000
+  Matching tags: beginner, python
+  Union weight: 3
+P40 - Beginner Python practice
+  Tag match: 1.000
+  Matching tags: beginner, python
+  Union weight: 3
+P30 - Python starter toolkit
+  Tag match: 0.750
+  Matching tags: beginner, python
+  Union weight: 4
+P20 - Python language reference
+  Tag match: 0.333
+  Matching tags: python
+  Union weight: 3
+
+Tag fit does not establish teaching quality or learning success.

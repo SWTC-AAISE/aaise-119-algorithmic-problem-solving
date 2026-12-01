@@ -1,0 +1,12 @@
+COMMUNITY CENTER - ALL OPEN
+Entry -> Desk -> Passage -> Studio
+Connections: 3
+
+Passage closed
+Entry -> Gallery -> Hall -> Studio
+Connections: 3
+
+Both approaches closed
+No permitted route is available.
+
+This map describes connections, not walking times.

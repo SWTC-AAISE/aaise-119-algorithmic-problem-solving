@@ -1,0 +1,10 @@
+CHECKOUT REVIEW - SUPPLIED SCAN
+Review checkout L20
+Review checkout L10
+Review checkout L30
+
+CHECKOUT REVIEW - YOUR SET METHOD
+Review checkout L20
+Review checkout L10
+Review checkout L30
+
