@@ -4,7 +4,9 @@ Practice completing and checking algorithms inside an application whose data and
 output are already supplied. Work individually; use course demos, references and
 AI help as needed. Predict small expected results before checking the code.
 
-This practice has **no grade, required submission, deadline or written reflection**.
+Begin this practice in lab and complete unfinished work as homework, following
+the instructor's preparation schedule. It remains **ungraded**, with no required
+repository submission or written reflection.
 The understanding checks below are for discussion or self-checking; you do not
 need to write answers or create another README.
 
@@ -16,8 +18,8 @@ the Python files together; open the integrated terminal in this same folder.
 
 | File | Your role |
 | --- | --- |
-| task_a_checkouts.py | Complete repeated_loans_set; keep the supplied scan and main. |
-| task_b_center_routes.py | Complete find_center_route; keep reconstruction, validation calls and main. |
+| task_a_checkouts.py | Complete repeated_loans_scan and repeated_loans_set; keep main. |
+| task_b_center_routes.py | Complete find_center_route and reconstruct_path; keep validation calls and main. |
 | task_c_reading_rank.py | Repair rank_readings; keep the sorting key, input checks and main. |
 | test_practice.py | Complete the English test checklists; select the task to check. |
 | practice_data.py | Inspect CHECKOUTS, CENTER, READINGS, PROFILE and WEIGHTS; leave the fixtures unchanged. |
@@ -31,14 +33,14 @@ to rebuild the application or its supporting modules.
 
 ## Work and Test One Task at a Time
 
-Start with A. Complete its function, run its application, then add its assertions.
+Start with A. Complete its functions, run its application, then add its assertions.
 Replace each relevant NotImplementedError with your implementation or actual tests.
 Keep the other tasks unfinished until you reach them.
 
 At the top of test_practice.py, set TEST_TASK to "A", "B" or "C". This runs only
 that task's checks. Use "ALL" after completing all three tasks and their tests.
 The supplied empty-input example is complete, but it still needs your Task A
-function to work before it can pass.
+functions to work before it can pass.
 
 | Task | Application command | Test selection |
 | --- | --- | --- |
@@ -61,19 +63,21 @@ actual results into an assertion. A failing assertion can correctly reveal a bug
 **The problem:** An equipment desk's checkout log contains repeated entries.
 Staff need each repeated loan ID listed once so they can investigate it.
 
-**Your work:** In task_a_checkouts.py, complete repeated_loans_set(records).
-Return a new list of IDs, not printed messages or the original dictionaries.
-The supplied repeated_loans_scan already produces the required kind of report;
-use it to understand the behavior while implementing the set-based approach.
+**Your work:** In task_a_checkouts.py, implement both methods:
 
-1. Inspect CHECKOUTS in practice_data.py. loan_id defines identity; item is only
-   a display label, so a changed label does not create a new loan.
-2. Use sets to remember IDs already encountered and IDs already reported.
-   Keep a list for the required reporting order.
-3. Report an ID when its first repeat occurs. Later repeats must not add it again.
-   For example, A, B, B, A reports B, A, rather than alphabetical order.
-4. Run the application and complete test_a_report in test_practice.py.
-   Its comments identify the required checks; keep test_a_empty as supplied.
+- repeated_loans_scan(records): compare loan IDs with IDs in earlier records.
+- repeated_loans_set(records): use stored set membership.
+
+Both return a new list of IDs, not printed messages or the original dictionaries.
+Use the same reporting contract for two different approaches.
+
+**Required behavior:** loan_id defines identity; item is a
+display label. Report each repeated ID once, in the order its first repeat is
+encountered. For example, A, B, B, A reports B, A. Choose how to organize the state
+needed to produce that result.
+
+Run the application and complete test_a_report in test_practice.py. Its comments
+identify the required cases; keep test_a_empty as supplied.
 
 **Finished when:** Both methods report **L20, L10, L30** from CHECKOUTS, each
 once. Empty/all-unique inputs return an empty list; equal item names with different
@@ -91,20 +95,21 @@ may be closed, so a route must use only available connections and avoid closures
 We want the fewest connections under this map, which contains no walking times.
 
 **Your work:** In task_b_center_routes.py, complete
-find_center_route(graph, start, goal, blocked=()). Return an ordered list from
-start to goal, or None if no permitted route exists.
+find_center_route(graph, start, goal, blocked=()) and
+reconstruct_path(parents, goal). The route finder returns an ordered list from
+start to goal, or None if no permitted route exists. Reconstruction returns a new
+start-to-goal list from a valid first-parent chain whose start has parent None;
+it must leave the parent dictionary unchanged.
 
-1. Inspect CENTER: each dictionary key is an area, and its list names directly
-   connected neighbors. Follow that list order when choices are tied.
-2. Use BFS with the supplied deque import: the first area waiting is processed
-   first. Remember the first area from which each new area was reached in a
-   parents dictionary. Record that discovery before adding the area to the queue
-   so cycles do not schedule it repeatedly or overwrite its first parent.
-3. At the goal, use the supplied reconstruct_path helper. It follows those parent
-   links to return one connected route, rather than the entire visit order.
-4. Handle blocked endpoints with None; an open start equal to the goal returns
-   a one-area list. Preserve the graph and blocked input, and keep validation.
-5. Run the application and complete test_b_routes in the test file.
+**Required behavior:** Use BFS and first-parent links. In CENTER, each key is an
+area and its list names directly connected neighbors; follow that list order
+when equally short routes exist. Return one connected route, not the visit order.
+Closed areas cannot appear in it. Preserve the graph and blocked input.
+
+The deque import, input validation and display are supplied. Choose the search
+state and control flow needed to meet the contract, using your reconstruct_path
+function for the returned route. Keep the validation call and supplied main.
+Run the application and complete test_b_routes in the test file.
 
 | Request | Expected result |
 | --- | --- |
@@ -133,20 +138,20 @@ candidates and overstates some match scores.
 **Your work:** In task_c_reading_rank.py, repair the two logic defects in
 rank_readings(resources, profile, weights, k). Keep its existing result fields:
 id, title, score, matched (sorted matching tags) and union_weight (the denominator).
-k is the maximum number of returned suggestions, not the number to examine.
+k is the maximum number of returned suggestions.
 
-1. Run the supplied version and compare it with the expected results below.
-2. Follow the intended rule: treat tags as sets; matched tags occur in both the
-   resource and profile, while union tags occur in either. Score is the total
-   matching-tag weight divided by the total weight of the complete union.
-3. PROFILE contains python and beginner. beginner weighs 2; unspecified tags
-   weigh 1. For P30, python + beginner contributes 3, while adding its tools tag
-   makes the union weight 4. Its correct score is therefore 3/4, not 1.
-4. Ensure every resource is scored before sorting by descending score and ascending
-   ID for exact ties. Apply the k limit after sorting. Keep ranking_key and the
-   supplied weight/limit checks; zero denominator means score 0.
-5. Run the repaired application and complete test_c_scores. Check both the IDs
-   selected and an independently calculated score, not just one matching output.
+**Intended behavior:** Every resource is eligible for the shortlist. Results are
+ordered by descending score, with ascending ID for exact ties, and contain at
+most k suggestions.
+
+Treat tags as sets. Matched tags occur in both the resource and profile; union
+tags occur in either. The score is matching-tag weight divided by complete
+union-tag weight. PROFILE contains python and beginner; beginner weighs 2 and
+unspecified tags weigh 1. A zero denominator gives score 0.
+
+Compare the current output with these expectations, identify the causes in the
+code and make your repairs. Keep ranking_key and the supplied checks. Complete
+test_c_scores to verify both selection and numerical results.
 
 | Check | Correct result |
 | --- | --- |
@@ -170,11 +175,23 @@ Set TEST_TASK to "ALL" and run test_practice.py after completing all three tasks
 All four test functions should now contain real checks and finish without errors.
 Sample outputs show completed behavior; terminal colors need not match exactly.
 
-Plan roughly 15 minutes for A, 20 for B, 20 for C, 10 for finishing checks and 5
-for questions. This is an estimate, not a timed test. Begin after any AL09 recovery;
-ask for help and use Thursday's supported preparation if you need longer.
+## Lab and Homework Plan
 
-This is a shorter rehearsal: the final also requires students to implement both
-duplicate methods and path reconstruction, with a broader testing checklist.
-Use the published final instructions for its full requirements. No additional
-practice report or submission is needed.
+This is lab **and** homework. Plan roughly **120-170 minutes total**, including
+implementation, debugging and focused tests; the estimate is unpiloted.
+
+| Work | Planning time |
+| --- | ---: |
+| A: two duplicate methods and local checks | 35-45 minutes |
+| B: BFS, reconstruction and local checks | 40-60 minutes |
+| C: diagnose/repair ranking and local checks | 30-45 minutes |
+| Final combined checks and questions | 15-20 minutes |
+
+Begin after any AL09 recovery in lab. Continue unfinished tasks as homework and
+bring questions to the next preparation session. Use additional supported lab
+time when available; follow the instructor's posted completion guidance.
+
+The practice now includes both duplicate algorithms and path reconstruction,
+matching those coding responsibilities in the final. The final still has a broader
+boundary/testing checklist and its own instructions. No additional practice report
+or submission is required.

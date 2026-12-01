@@ -4,7 +4,7 @@ from copy import deepcopy
 from math import isclose
 from practice_data import CHECKOUTS, CENTER, READINGS, PROFILE, WEIGHTS
 from task_a_checkouts import repeated_loans_scan, repeated_loans_set
-from task_b_center_routes import find_center_route
+from task_b_center_routes import find_center_route, reconstruct_path
 from task_c_reading_rank import rank_readings
 
 TEST_TASK = "A"  # Select "A", "B", "C", or "ALL" after completing the relevant checks.
@@ -31,6 +31,10 @@ def test_b_routes():
     # Passage blocked: Entry, Gallery, Hall, Studio.
     # Passage and Hall blocked: None.
     # Open Entry to Entry: ["Entry"]; blocked Entry: None.
+    # Independently test reconstruct_path with this valid parent map:
+    # {"Entry": None, "Desk": "Entry", "Studio": "Desk"} gives
+    # ["Entry", "Desk", "Studio"] for goal="Studio"; leave that map unchanged.
+    # This tiny parent-chain fixture is separate from the full CENTER graph.
     # Keep an independent before-copy and check CENTER is unchanged.
     raise NotImplementedError("Add the route checks.")
 
