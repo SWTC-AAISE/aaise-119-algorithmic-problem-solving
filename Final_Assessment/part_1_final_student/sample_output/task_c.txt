@@ -1,0 +1,21 @@
+
+SUPPORT FOR AN URGENT ACCOUNT REQUEST
+1. Account escalation (H01) | Score: 1.000
+   Matching request tags: account, urgent
+2. Urgent account help (H03) | Score: 1.000
+   Matching request tags: account, urgent
+
+All candidates for a small correctness comparison
+1. Account escalation (H01) | Score: 1.000
+   Matching request tags: account, urgent
+2. Urgent account help (H03) | Score: 1.000
+   Matching request tags: account, urgent
+3. Urgent device setup (H04) | Score: 0.600
+   Matching request tags: urgent
+4. Broad help index (H05) | Score: 0.500
+   Matching request tags: account, urgent
+5. General account guide (H02) | Score: 0.167
+   Matching request tags: account
+6. Unclassified help (H06) | Score: 0.000
+   Matching request tags: none
+A larger tag score indicates this rule's match, not proven support quality.

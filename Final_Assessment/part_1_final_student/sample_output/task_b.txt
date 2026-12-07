@@ -1,0 +1,12 @@
+
+SERVICE DESK ROUTE - ALL AREAS OPEN
+Welcome -> Reception -> Shortcut -> Pickup
+Connections: 3
+
+Shortcut closed
+Welcome -> Reception -> Hall -> Storage -> Pickup
+Connections: 4
+
+Both pickup access areas closed
+No permitted route is available.
+Fewest connections under this model; travel time is not represented.

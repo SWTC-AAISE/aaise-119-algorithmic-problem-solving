@@ -1,0 +1,7 @@
+BADGE SCAN REVIEW - DIRECT COMPARISON
+Badges needing duplicate-scan review: R204, R101, R330
+
+BADGE SCAN REVIEW - SET-SUPPORTED
+Badges needing duplicate-scan review: R204, R101, R330
+An ID is reported once, when its first repeat is encountered.
+Badge ID defines identity; the person's name does not.
